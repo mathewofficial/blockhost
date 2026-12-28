@@ -44,29 +44,12 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   }, 2800);
 }
 
-const select = document.getElementById("game");
 for (const game of games.slice(1)) {
-  const tile = document.createElement("button");
-  tile.type = "button";
+  const tile = document.createElement("div");
   tile.className = "tile";
   tile.textContent = game.name;
   tile.style.backgroundImage = `linear-gradient(transparent, #000a), ${game.image}`;
-  tile.onclick = () => {
-    select.value = game.name;
-    document.getElementById("start").scrollIntoView();
-  };
   document.getElementById("tiles").append(tile);
 }
-
-const nameInput = document.getElementById("name");
-nameInput.addEventListener("input", () => {
-  const clean = nameInput.value.toLowerCase().replace(/[^a-z0-9-]/g, "");
-  document.getElementById("sub").textContent = clean || "myserver";
-});
-
-document.getElementById("start").addEventListener("submit", (e) => {
-  e.preventDefault();
-  document.getElementById("note").textContent = "Server creation isn't open yet. Check back soon.";
-});
 
 document.getElementById("year").textContent = new Date().getFullYear();
