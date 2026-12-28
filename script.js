@@ -53,3 +53,46 @@ for (const game of games.slice(1)) {
 }
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// Server status, using the free api.mcsrvstat.us service (answers are cached for 5 minutes).
+const result = document.getElementById("result");
+
+function line(tag, text) {
+  const el = document.createElement(tag);
+  el.textContent = text; // never innerHTML: server text is untrusted
+  result.append(el);
+}
+
+document.getElementById("check").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const address = document.getElementById("address").value.trim();
+  const edition = document.getElementById("edition").value;
+  const button = event.target.querySelector("button");
+  if (!address) return;
+
+  button.disabled = true;
+  result.hidden = false;
+  result.textContent = "Checking…";
+
+  try {
+    const response = await fetch(`https://api.mcsrvstat.us/${edition}3/${encodeURIComponent(address)}`);
+    if (!response.ok) throw new Error(response.status);
+    const server = await response.json();
+    result.textContent = "";
+
+    if (!server.online) {
+      line("h3", "🔴 Offline");
+      line("p", "No server answered at this address.");
+    } else {
+      line("h3", "🟢 Online");
+      line("p", `${server.players?.online ?? 0} / ${server.players?.max ?? "?"} players`);
+      if (server.version) line("p", `Version: ${server.version}`);
+      if (server.motd?.clean) line("p", server.motd.clean.join(" "));
+      if (server.players?.list) line("p", "Playing: " + server.players.list.map((p) => p.name).join(", "));
+    }
+  } catch {
+    result.textContent = "Couldn't check right now. Try again in a moment.";
+  } finally {
+    button.disabled = false;
+  }
+});

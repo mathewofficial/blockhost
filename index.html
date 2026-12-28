@@ -16,6 +16,7 @@
   <nav>
     <a href="#games">Games</a>
     <a href="#how">How it works</a>
+    <a href="#status">Server status</a>
   </nav>
 </header>
 
@@ -47,6 +48,19 @@
       <li><h3>Pick a location</h3><p>Closer to your players means less lag.</p></li>
       <li><h3>Invite friends</h3><p>Share your server address and play.</p></li>
     </ol>
+  </section>
+
+  <section class="wrap" id="status">
+    <h2>Check a Minecraft server</h2>
+    <form id="check">
+      <input id="address" aria-label="Server address" placeholder="play.example.com" required autocapitalize="none" spellcheck="false">
+      <select id="edition" aria-label="Edition">
+        <option value="">Java</option>
+        <option value="bedrock/">Bedrock</option>
+      </select>
+      <button>Check</button>
+    </form>
+    <div id="result" aria-live="polite" hidden></div>
   </section>
 </main>
 
