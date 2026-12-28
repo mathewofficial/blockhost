@@ -14,9 +14,9 @@ function texture(colors) {
 const games = [
   ["Game", ["#f2c4b0", "#e8934a", "#0a84ff", "#1f5cff"]],
   ["Minecraft", ["#f6c6b2", "#f2b89e", "#e8934a", "#c9743a"]],
-  ["Garry's Mod", ["#0a84ff", "#0066ff", "#1f4fe0", "#2a9bff"]],
-  ["FiveM", ["#e0735c", "#ff6a3d", "#ffd35a", "#b8442a"]],
-  ["CS2", ["#ffffff", "#e8e8ea", "#ff9a1f", "#ff8400"]],
+  ["(Made by:)", ["#0a84ff", "#0066ff", "#1f4fe0", "#2a9bff"]],
+  ["(MatMat, Sandy)", ["#e0735c", "#ff6a3d", "#ffd35a", "#b8442a"]],
+  ["(and AeTheLion)", ["#ffffff", "#e8e8ea", "#ff9a1f", "#ff8400"]],
   ["Rust", ["#e2664a", "#cd412b", "#8f2f1f", "#f09a6a"]],
 ].map(([name, colors]) => ({ name, image: texture(colors) }));
 
